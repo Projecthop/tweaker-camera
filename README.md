@@ -143,9 +143,12 @@ Every saved record passes through a guard (`stripImageData` in
 
 ## Hugging Face setup (optional)
 
-1. Make a free account at huggingface.co. Make a token with **read**
-   access (Settings → Access Tokens). Never type it in a file — put
-   it in Settings in the app.
+1. Make a free account at huggingface.co. Make a token (Settings →
+   Access Tokens): either a classic **Read** token, or a fine-grained
+   token with the **Make calls to Inference Providers** permission
+   turned on. A fine-grained token without that permission is refused
+   by the models, even though it is a real token. Never type it in a
+   file — put it in Settings in the app.
 2. **The models connect by themselves.** Save a good token and the app
    checks it and each model, then starts using them. No extra button.
    A watch already running picks them up on the next live picture. The

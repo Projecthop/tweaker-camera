@@ -68,7 +68,7 @@ Exactly one thing, and only when the user opts in:
   running live feed, only while a camera is connected, at most one frame
   every 3 seconds, and only if the user saved a Hugging Face token in
   Settings. Frames go to
-  `https://api-inference.huggingface.co/models/<model-id>` with the token
+  `https://router.huggingface.co/hf-inference/models/<model-id>` with the token
   as a Bearer header. Hugging Face's handling of those frames is governed
   by Hugging Face's own terms and privacy policy; assume a frame sent there
   is processed on their infrastructure. Frames are sent from memory and

@@ -538,7 +538,7 @@
    * saved token validates again. No extra button, no extra step.
    *
    * Validation is cheap and burns NO inference call and NO camera
-   * frame: (1) GET /api/whoami with the token proves the token works;
+   * frame: (1) GET /api/whoami-v2 with the token proves the token works;
    * (2) GET /api/models/<id>?expand[]=inferenceProviderMapping proves
    * each configured model is actually deployed (a "live" provider
    * entry). "Connected" therefore means callable — a model whose
@@ -653,7 +653,7 @@
     renderModeBadge();
     renderHfSettingsStatus();
     renderSetupCard();
-    hfChecking = fetch("https://huggingface.co/api/whoami", {
+    hfChecking = fetch("https://huggingface.co/api/whoami-v2", {
       headers: { Authorization: "Bearer " + tokenAtStart }
     }).then(function (res) {
       if (res.status === 401 || res.status === 403) {
@@ -1022,13 +1022,16 @@
   }
 
   function hfPost(modelId, blob) {
-    return fetch("https://api-inference.huggingface.co/models/" + modelId, {
+    return fetch("https://router.huggingface.co/hf-inference/models/" + modelId, {
       method: "POST",
       headers: { Authorization: "Bearer " + settings.hfToken },
       body: blob
     }).then(function (res) {
-      if (res.status === 401 || res.status === 403) {
-        throw new Error("Hugging Face rejected the token (HTTP " + res.status + "). Check the token in Settings.");
+      if (res.status === 401) {
+        throw new Error("Hugging Face rejected the token (HTTP 401). Check the token in Settings.");
+      }
+      if (res.status === 403) {
+        throw new Error("Hugging Face refused the token (HTTP 403). The token needs the 'Make calls to Inference Providers' permission - make a fresh token with that permission on and save it in Settings.");
       }
       if (res.status === 503) {
         throw new Error("Model is still loading on Hugging Face. It usually works on a later try.");
