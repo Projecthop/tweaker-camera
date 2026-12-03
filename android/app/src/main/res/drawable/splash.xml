@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash background for AppTheme.Splash. The original repo referenced
+     @drawable/splash but never included the image files; this solid-color
+     drawable (the app's background color) fills that gap. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#0b1220" />
+</shape>
